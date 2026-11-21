@@ -1,12 +1,6 @@
-// import { useState } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 
 // import { Alert, Flex, Pagination, Spin } from "antd";
-
-// import { fetchArticles } from "../../services/articles";
-
-// import ArticleList from "../ArticleList/ArticleList";
-// import SearchForm from "../SearchForm/SearchForm";
 
 import { useState } from "react";
 import type { Movie } from "../../types/movie";
@@ -94,64 +88,3 @@ export default function App() {
     </>
   );
 }
-
-// function App() {
-//   const [topic, setTopic] = useState<string | null>(null);
-//   const [page, setPage] = useState<number>(1);
-//   const [pageSize, setPageSize] = useState<number>(20);
-
-//   const { data, error, isFetching, isLoading, isSuccess, isError } = useQuery({
-//     queryKey: ["articles", topic, page, pageSize],
-//     queryFn: () => fetchArticles(topic!, page, pageSize),
-//     enabled: topic !== null,
-//     // staleTime: 60 * 1000, // 1 minute in milliseconds означає скільки дані будуть жити
-//     placeholderData: keepPreviousData, //зберігаємо попередні значення
-//   });
-
-//   const handleSearch = (topic: string) => {
-//     setTopic(topic);
-//   };
-
-//   const handleChangePage = (page: number, pageSize: number) => {
-//     setPage(page);
-//     setPageSize(pageSize);
-//   };
-
-//   // console.log(data);
-//   // console.log(isLoading);
-
-//   return (
-//     <>
-//       <h1>React Query</h1>
-
-//       <Flex vertical gap="middle">
-//         <SearchForm onSearch={handleSearch} />
-//         {isLoading && <Spin />}
-//         {isError && (
-//           <Alert
-//             type="error"
-//             title="Oops! Something went wrong"
-//             description={error.message}
-//           />
-//         )}
-
-//         {isSuccess && (
-//           <>
-//             <Spin spinning={isFetching}>
-//               <ArticleList articles={data.hits} />
-//             </Spin>
-
-//             <Pagination
-//               current={data.nbPage}
-//               total={data.nbHits}
-//               pageSize={data.hitsPerPage}
-//               onChange={handleChangePage}
-//             />
-//           </>
-//         )}
-//       </Flex>
-//     </>
-//   );
-// }
-
-// export default App;
