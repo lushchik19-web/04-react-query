@@ -13,7 +13,6 @@ import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import ReactPaginateModule from "react-paginate";
 import type { ReactPaginateProps } from "react-paginate";
 import type { ComponentType } from "react";
-import toast from "react-hot-toast";
 
 import css from "./App.module.css";
 
@@ -32,15 +31,14 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
-  const { data, error, isFetching, isLoading, isSuccess, isError } = useQuery({
+  const { data, isLoading, isSuccess, isError } = useQuery({
     queryKey: ["query", query, page],
-    queryFn: () => fetchMovies(query!, page),
+    queryFn: () => fetchMovies(query, page),
     enabled: query !== "",
-    // staleTime: 60 * 1000, // 1 minute in milliseconds означає скільки дані будуть жити
-    placeholderData: keepPreviousData, //зберігаємо попередні значення
+    placeholderData: keepPreviousData,
   });
 
-  const handleSearch = async (query: string) => {
+  const handleSearch = (query: string) => {
     setQuery(query);
     setPage(1);
   };
@@ -59,11 +57,13 @@ export default function App() {
     setSelectedMovie(null);
   };
 
+  const movies = data?.results ?? [];
+
   return (
     <>
       <SearchBar onSubmit={handleSearch} />
-      {!isLoading && !isError && data?.results.length > 0 && (
-        <MovieGrid onSelect={handleSelect} movies={data?.results} />
+      {isSuccess && data.results.length > 0 && (
+        <MovieGrid onSelect={handleSelect} movies={movies} />
       )}
 
       {isSuccess && data.total_pages > 1 && (
