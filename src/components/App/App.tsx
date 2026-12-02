@@ -2,7 +2,7 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 
 // import { Alert, Flex, Pagination, Spin } from "antd";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Movie } from "../../types/movie";
 import { fetchMovies } from "../../services/movieService";
 import SearchBar from "../SearchBar/SearchBar";
@@ -13,6 +13,7 @@ import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import ReactPaginateModule from "react-paginate";
 import type { ReactPaginateProps } from "react-paginate";
 import type { ComponentType } from "react";
+import toast, { Toaster } from "react-hot-toast";
 
 import css from "./App.module.css";
 
@@ -59,8 +60,16 @@ export default function App() {
 
   const movies = data?.results ?? [];
 
+  useEffect(() => {
+    if (isSuccess && movies.length === 0) {
+      toast.error("Фільмів за вашим запитом не знайдено");
+    }
+  }, [isSuccess, movies.length, query]);
+
   return (
     <>
+      <Toaster position="top-right" />
+
       <SearchBar onSubmit={handleSearch} />
       {isSuccess && data.results.length > 0 && (
         <MovieGrid onSelect={handleSelect} movies={movies} />
